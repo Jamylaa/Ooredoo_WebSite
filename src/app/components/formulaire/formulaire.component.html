@@ -1,0 +1,14 @@
+<h2>Liste des Formulaires</h2>
+<ul>
+  <li *ngFor="let f of formulaires">
+    {{ f.name }}
+    <button (click)="deleteForm(f.idFormulaire)">Supprimer</button>
+  </li>
+</ul>
+
+<h3>Créer un nouveau formulaire</h3>
+<form (ngSubmit)="createForm()">
+  <input [(ngModel)]="newForm.name" name="title" placeholder="Titre" required>
+  <!-- Ajoutez la sélection de champs si vous avez les IDs -->
+  <button type="submit">Créer</button>
+</form>

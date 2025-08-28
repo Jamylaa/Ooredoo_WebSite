@@ -1,0 +1,13 @@
+.ooredoo-logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* ou flex-start pour aligner à gauche */
+    margin: 1rem 0;
+  }
+  
+  .OoredooLogo {
+    height: 60px;      /* Ajuste la taille selon ton besoin */
+    width: 100;
+    max-width: 200px;  /* Pour éviter qu'il ne déborde sur mobile */
+    object-fit: contain;
+  }

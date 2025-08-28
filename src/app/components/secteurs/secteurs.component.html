@@ -1,0 +1,153 @@
+ <div class="dashboard__content-wrap">
+    <h4 class="title">Gestion des secteurs</h4>
+    <div class="mb-3 d-flex justify-content-between">
+      <input
+        class="form-control w-50"
+        placeholder="Rechercher un secteur..."
+        [(ngModel)]="searchTerm"
+      />
+      <button class="btn btn-primary" (click)="openAddModal()">
+        Ajouter un secteur
+      </button>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Zone</th>
+          <th>Chef de Secteur</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let secteur of filterSecteurs()">
+          <td>{{ secteur.name }}</td>
+          <td>{{ secteur.zone?.name }}</td>
+          <td>
+            <span *ngIf="secteur.chefSecteur">{{
+              secteur.chefSecteur.username
+            }}</span>
+            <span *ngIf="!secteur.chefSecteur" class="text-muted"
+              >Non assigné</span
+            >
+          </td>
+          <td>
+            <button
+              class="btn btn-sm btn-outline-primary me-2"
+              (click)="openEditModal(secteur)"
+            >
+              Modifier
+            </button>
+            <button
+              class="btn btn-sm btn-outline-success me-2"
+              (click)="openAssignModal(secteur)"
+            >
+              {{ secteur.chefSecteur ? "Changer Chef" : "Assigner Chef" }}
+            </button>
+            <button
+              *ngIf="secteur.chefSecteur"
+              class="btn btn-sm btn-outline-warning me-2"
+              (click)="removeChefSecteur(secteur.idSecteur!)"
+            >
+              Retirer Chef
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="deleteSecteur(secteur)"
+            >
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Modale d'ajout/édition -->
+    <div
+      class="modal fade show"
+      tabindex="-1"
+      [ngStyle]="{ display: showModal ? 'block' : 'none' }"
+      *ngIf="showModal"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              {{ editMode ? "Modifier" : "Ajouter" }} un secteur
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              (click)="closeModal()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="secteurName">Nom du secteur</label>
+              <input type="text" class="form-control" id="secteurName" [(ngModel)]="newSecteurName" name="newSecteurName" required>
+            </div>
+            <div class="form-group">
+              <label for="zone">Zone</label>
+              <select class="form-select" id="zone" [(ngModel)]="selectedZoneId" name="selectedZoneId" required>
+                <option *ngFor="let zone of zones" [value]="zone.idZone">{{ zone.name }}</option>
+            </select>
+            </div>
+            <div class="form-group" *ngIf="!editMode">
+              <label for="chefSecteur">Chef de Secteur</label>
+              <select class="form-select" id="chefSecteur" [(ngModel)]="newSecteurChefId" name="newSecteurChefId">
+                <option [ngValue]="null">Aucun</option>
+                <option *ngFor="let user of chefSecteurs" [value]="user.idUser">{{ user.username }}</option>
+            </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+            <button class="btn btn-primary" (click)="saveSecteur()">{{ editMode ? 'Enregistrer' : 'Ajouter' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale d'assignation de chef -->
+    <div
+      class="modal fade show"
+      tabindex="-1"
+      [ngStyle]="{ display: showAssignModal ? 'block' : 'none' }"
+      *ngIf="showAssignModal"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              Assigner un chef au secteur {{ selectedSecteur?.name }}
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              (click)="closeAssignModal()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <select class="form-select" [(ngModel)]="selectedChefId">
+              <option [ngValue]="null" disabled>Sélectionner un chef</option>
+              <option *ngFor="let user of chefSecteurs" [ngValue]="user.idUser">
+                {{ user.username }}
+              </option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" (click)="closeAssignModal()">
+              Annuler
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="assignChefSecteur()"
+              [disabled]="!selectedChefId"
+            >
+              Assigner
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

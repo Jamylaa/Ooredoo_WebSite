@@ -1,0 +1,227 @@
+/* You can add global styles to this file, and also import other style files */
+@import "ngx-toastr/toastr";
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+@import '@angular/material/prebuilt-themes/deeppurple-amber.css';
+@import '@angular/material/prebuilt-themes/pink-bluegrey.css';
+@import '@angular/material/prebuilt-themes/purple-green.css';
+
+/* Ooredoo Global Theme */
+body {
+  font-family: 'Poppins', 'Inter', Arial, sans-serif;
+  background: #F7F7F9;
+  color: #161439;
+}
+/* * {
+  outline: 1px solid red !important;
+} */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  color: #E11B24;
+  font-weight: 700;
+}
+
+.card, .ooredoo-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(225,27,36,0.08);
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+.card:hover, .ooredoo-card:hover {
+  box-shadow: 0 6px 24px rgba(225,27,36,0.18);
+}
+
+.btn, .ooredoo-btn, .btn-success, .btn-primary {
+  background: #E11B24 !important;
+  color: #fff !important;
+  border-radius: 6px;
+  font-weight: 600;
+  font-family: 'Poppins', sans-serif;
+  border: none;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: none;
+}
+.btn:hover, .ooredoo-btn:hover, .btn-success:hover, .btn-primary:hover {
+  background: #b80d18 !important;
+  color: #fff !important;
+}
+.btn-danger {
+  background: #fff !important;
+  color: #E11B24 !important;
+  border: 1px solid #E11B24 !important;
+}
+.btn-danger:hover {
+  background: #E11B24 !important;
+  color: #fff !important;
+}
+input, textarea, select {
+  border: 1px solid #E11B24;
+  border-radius: 6px;
+  background: #F7F7F9;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  padding: 10px;
+  margin-bottom: 12px;
+  transition: border 0.2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: #b80d18;
+  outline: none;
+}
+.invalid-feedback {
+  color: #E11B24;
+  font-size: 0.9em;
+  margin-bottom: 8px;
+}
+.avatar, .profile-img, .user-avatar, .dashboard__instructor-info-left .thumb img {
+  border-radius: 50%;
+  border: 2px solid #E11B24;
+  object-fit: cover;
+}
+::-webkit-scrollbar-thumb {
+  background: #E11B24;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F7F9;
+}
+::-webkit-scrollbar {
+  width: 8px;
+}
+/* Responsive cards */
+@media (max-width: 991px) {
+  .card, .ooredoo-card {
+    min-height: 220px;
+  }
+}
+@media (max-width: 768px) {
+  .card, .ooredoo-card {
+    margin-bottom: 15px;
+  }
+}
+
+/* --- Sidebar --- */
+.dashboard__sidebar-wrap {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(225,27,36,0.07);
+  padding: 24px 0 24px 0;
+  min-height: 90vh;
+}
+.dashboard__sidebar-menu .list-wrap li a {
+  color: #161439;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+.dashboard__sidebar-menu .list-wrap li a i {
+  color: #E11B24;
+  margin-right: 12px;
+  font-size: 1.2em;
+}
+.dashboard__sidebar-menu .list-wrap li a:hover,
+.dashboard__sidebar-menu .list-wrap li.active a {
+  background: #FBE7E9;
+  color: #E11B24;
+}
+.dashboard__sidebar-title .title {
+  color: #E11B24;
+  font-size: 1.1em;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+/* --- Header --- */
+.ooredoo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16px 32px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 2px 12px rgba(225,27,36,0.07);
+  margin-bottom: 24px;
+}
+.ooredoo-header .logo {
+  height: 48px;
+}
+.ooredoo-header .user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ooredoo-header .user-info .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #E11B24;
+  object-fit: cover;
+}
+.ooredoo-header .user-info .name {
+  font-weight: 700;
+  color: #E11B24;
+  font-size: 1.1rem;
+}
+.ooredoo-header .user-info .username {
+  color: #161439;
+  font-size: 0.95rem;
+}
+
+/* --- Tableaux --- */
+.table, .ooredoo-table {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(225,27,36,0.05);
+  overflow: hidden;
+}
+.table thead th, .ooredoo-table thead th {
+  background: #E11B24;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+}
+.table tbody tr:nth-child(even), .ooredoo-table tbody tr:nth-child(even) {
+  background: #FBE7E9;
+}
+.table tbody td, .ooredoo-table tbody td {
+  border: none;
+  color: #161439;
+}
+.table .btn, .ooredoo-table .btn {
+  margin-right: 6px;
+}
+
+/* --- Logo Ooredoo (à placer dans le header) --- */
+/*
+.ooredoo-header .logo {
+  content: url('assets/img/logo/OoredooLogo.svg');
+  height: 48px;
+}
+*/
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+  .dashboard__sidebar-wrap {
+    min-height: auto;
+    padding: 12px 0;
+  }
+  .ooredoo-header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 8px;
+  }
+}
+@media (max-width: 768px) {
+  .dashboard__sidebar-wrap {
+    padding: 6px 0;
+  }
+  .ooredoo-header {
+    padding: 8px 4px;
+  }
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

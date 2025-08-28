@@ -1,0 +1,58 @@
+<div class="forfaits-container">
+  <h2>Gestion des Forfaits  </h2>
+
+  <!-- Bouton Ajouter visible en haut -->
+  <div *ngIf="isAdmin && showList" class="mb-3">
+    <button (click)="showAdd()" class="btn btn-success">Ajouter un forfait</button>
+  </div>
+
+  <!-- Formulaire d'ajout avec validation -->
+  <form *ngIf="isAdmin && showAddForm && !selectedForfait" class="mb-3" #addForm="ngForm" (ngSubmit)="addForfait()">
+    <input name="nom" [(ngModel)]="newForfait.nom" placeholder="Nom" required minlength="2" maxlength="50" #nomCtrl="ngModel" [class.is-invalid]="nomCtrl.invalid && nomCtrl.touched" />
+    <div *ngIf="nomCtrl.invalid && nomCtrl.touched" class="invalid-feedback">Le nom est requis (2-50 caractères).</div>
+    <input name="data" [(ngModel)]="newForfait.data" placeholder="Data" required pattern="^[0-9]+(Go|Mo)$" #dataCtrl="ngModel" [class.is-invalid]="dataCtrl.invalid && dataCtrl.touched" />
+    <div *ngIf="dataCtrl.invalid && dataCtrl.touched" class="invalid-feedback">Format attendu : nombre suivi de Go ou Mo.</div>
+    <input name="prix" [(ngModel)]="newForfait.prix" placeholder="Prix" required pattern="^[0-9]+(\.[0-9]{1,2})?$" #prixCtrl="ngModel" [class.is-invalid]="prixCtrl.invalid && prixCtrl.touched" />
+    <div *ngIf="prixCtrl.invalid && prixCtrl.touched" class="invalid-feedback">Prix requis (nombre, décimal possible).</div>
+    <input name="description" [(ngModel)]="newForfait.description" placeholder="Description" required minlength="5" maxlength="200" #descCtrl="ngModel" [class.is-invalid]="descCtrl.invalid && descCtrl.touched" />
+    <div *ngIf="descCtrl.invalid && descCtrl.touched" class="invalid-feedback">Description requise (5-200 caractères).</div>
+    <button type="submit" class="btn btn-success btn-sm" [disabled]="addForm.invalid">Ajouter</button>
+    <button type="button" (click)="showAddForm = false; showList = true" class="btn btn-primary btn-sm">Voir la liste des forfaits</button>
+  </form>
+
+  <!-- Liste des forfaits -->
+  <div *ngIf="showList">
+    <div class="row">
+      <div class="col-md-3" *ngFor="let forfait of forfaits; trackBy: trackById">
+        <div class="card mb-4 shadow-sm">
+          <div class="card-body text-center">
+            <h5 class="card-title">{{ forfait.nom }}</h5>
+            <p class="card-text"><strong>{{ forfait.data }}</strong></p>
+            <p class="card-text">{{ forfait.description }}</p>
+            <p class="card-text text-danger">{{ forfait.prix }}</p>
+            <!-- Boutons Modifier/Supprimer visibles sur chaque carte -->
+            <div *ngIf="isAdmin" class="mt-2">
+              <button class="btn btn-primary btn-sm me-2" (click)="selectForfait(forfait)">Modifier</button>
+              <button class="btn btn-danger btn-sm" (click)="deleteForfait(forfait.idForfait!)">Supprimer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edition d'un forfait avec validation -->
+  <form *ngIf="isAdmin && selectedForfait" class="mb-4" #editForm="ngForm" (ngSubmit)="updateForfait()">
+    <h4>Modifier le forfait</h4>
+    <input name="nomEdit" [(ngModel)]="selectedForfait.nom" placeholder="Nom" required minlength="2" maxlength="50" #nomEditCtrl="ngModel" [class.is-invalid]="nomEditCtrl.invalid && nomEditCtrl.touched" />
+    <div *ngIf="nomEditCtrl.invalid && nomEditCtrl.touched" class="invalid-feedback">Le nom est requis (2-50 caractères).</div>
+    <input name="dataEdit" [(ngModel)]="selectedForfait.data" placeholder="Data" required pattern="^[0-9]+(Go|Mo)$" #dataEditCtrl="ngModel" [class.is-invalid]="dataEditCtrl.invalid && dataEditCtrl.touched" />
+    <div *ngIf="dataEditCtrl.invalid && dataEditCtrl.touched" class="invalid-feedback">Format attendu : nombre suivi de Go ou Mo.</div>
+    <input name="prixEdit" [(ngModel)]="selectedForfait.prix" placeholder="Prix" required pattern="^[0-9]+(\.[0-9]{1,2})?$" #prixEditCtrl="ngModel" [class.is-invalid]="prixEditCtrl.invalid && prixEditCtrl.touched" />
+    <div *ngIf="prixEditCtrl.invalid && prixEditCtrl.touched" class="invalid-feedback">Prix requis (nombre, décimal possible).</div>
+    <input name="descriptionEdit" [(ngModel)]="selectedForfait.description" placeholder="Description" required minlength="5" maxlength="200" #descEditCtrl="ngModel" [class.is-invalid]="descEditCtrl.invalid && descEditCtrl.touched" />
+    <div *ngIf="descEditCtrl.invalid && descEditCtrl.touched" class="invalid-feedback">Description requise (5-200 caractères).</div>
+    <button type="submit" class="btn btn-success btn-sm" [disabled]="editForm.invalid">Enregistrer</button>
+    <button type="button" (click)="cancelEdit()" class="btn btn-secondary btn-sm">Annuler</button>
+  </form>
+</div>

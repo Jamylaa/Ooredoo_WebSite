@@ -1,0 +1,86 @@
+<div class="partners-list">
+  <h2>Liste des partenaires</h2>
+  <div class="mb-3">
+    <input
+      type="text"
+      placeholder="Rechercher par username"
+      [(ngModel)]="filterUsername"
+      (ngModelChange)="applyFilters()"
+      class="form-control"
+      style="display:inline-block; width:200px; margin-right:10px;"
+    />
+    <input
+      type="text"
+      placeholder="Rechercher par email"
+      [(ngModel)]="filterEmail"
+      (ngModelChange)="applyFilters()"
+      class="form-control"
+      style="display:inline-block; width:200px;"
+    />
+  </div>
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Prénom</th>
+        <th>Nom</th>
+        <th>Email</th>
+        <th>Nom de la société</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    
+    <tbody>
+      <tr *ngFor="let partner of filteredPartners">
+        <td>{{ partner.username }}</td>
+        <td>{{ partner.firstname }}</td>
+        <td>{{ partner.lastname }}</td>
+        <td>{{ partner.email }}</td>
+        <td>{{ partner.companyName }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary" (click)="updateUser(partner)">Modifier</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteUser(partner)">Supprimer</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="partners.length === 0" class="text-muted">Aucun partenaire trouvé.</div>
+</div>
+
+<!-- Modale d'édition -->
+<div class="modal" tabindex="-1" [ngStyle]="{display: showEditModal ? 'block' : 'none'}" *ngIf="showEditModal">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Modifier le partenaire</h5>
+        <button type="button" class="btn-close" (click)="closeEditModal()"></button>
+      </div>
+      <div class="modal-body" *ngIf="selectedPartner">
+        <div class="mb-2">
+          <label>Username</label>
+          <input class="form-control" [(ngModel)]="selectedPartner.username" disabled>
+        </div>
+        <div class="mb-2">
+          <label>Prénom</label>
+          <input class="form-control" [(ngModel)]="selectedPartner.firstname">
+        </div>
+        <div class="mb-2">
+          <label>Nom</label>
+          <input class="form-control" [(ngModel)]="selectedPartner.lastname">
+        </div>
+        <div class="mb-2">
+          <label>Email</label>
+          <input class="form-control" [(ngModel)]="selectedPartner.email">
+        </div>
+        <div class="mb-2">
+          <label>Nom de la société</label>
+          <input class="form-control" [(ngModel)]="selectedPartner.companyName">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeEditModal()">Annuler</button>
+        <button class="btn btn-primary" (click)="savePartner()">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,162 @@
+  <div class="dashboard__inner-wrap">
+  <div class="row">
+    <!-- SIDEBAR -->
+    <div class="col-lg-3">
+      <div class="dashboard__sidebar-wrap">
+        <!-- Bloc Dashboard -->
+        <nav class="dashboard__sidebar-menu">
+          <ul class="list-wrap">
+            <li>
+              <a [routerLink]="['/feedback-stats']">
+                <i class="fas fa-home"></i>
+                Dashboard
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['/back-office/bandes']">
+                <i class="fa fa-plus"></i> Bande de Commande
+              </a>
+            </li>
+            <!-- <li>
+              <a [routerLink]="['/add-entreprise']">
+                <i class="skillgro-satchel"></i>
+                ADD Entreprise
+              </a>
+            </li> -->
+            
+            <!-- <li>
+              <a [routerLink]="['/stat']">
+                <i class="bi bi-bar-chart-steps"></i>
+                Statics for offers
+              </a>
+            </li> -->
+
+            <!-- <li>
+              <a [routerLink]="['entreprises']">
+                <i class="bi bi-clipboard"></i>
+                Liste des Entreprises
+              </a>
+            </li> -->
+            <!-- <li>
+              <a [routerLink]="['/offre']">
+                <i class="skillgro-satchel"></i>
+                Offre Entreprise
+              </a>
+            </li> -->
+            <li> <a [routerLink]="['/back-office/forfaits']"><i class="bi bi-collection"></i>
+                Gestion des forfaits </a>
+            </li>
+            <li>
+              <a [routerLink]="['/feedbacks']">
+                <i class="skillgro-book-2"></i>
+                Feedbacks
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Bloc Partner -->
+        <div class="dashboard__sidebar-title mt-40 mb-20">
+          <h6 class="title">Gestion des utilisateurs</h6>
+        </div>
+        <nav class="dashboard__sidebar-menu">
+          <ul class="list-wrap">
+            <li>
+              <a [routerLink]="['/back-office/partners']">
+                <i class="skillgro-video-tutorial"></i>
+               Nos Partenaires
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['/back-office/utilisateurs']">
+                <i class="fas fa-users"></i>
+                utilisateurs
+              </a>
+            </li>
+            <!-- <li>
+              <a [routerLink]="['announcements']">
+                <i class="skillgro-marketing"></i>
+                Announcements
+              </a>
+            </li> -->
+          </ul>
+        </nav>
+
+        <!-- Bloc Géographie -->
+        <div class="dashboard__sidebar-title mt-30 mb-20">
+          <h6 class="title">Géographie</h6>
+        </div>
+        <nav class="dashboard__sidebar-menu">
+          <ul class="list-wrap">
+            <li>
+              <a [routerLink]="['/back-office/regions']">
+                <i class="fas fa-map"></i>
+                Gestion des régions
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['/back-office/zones']">
+                <i class="fas fa-border-all"></i>
+                Gestion des zones
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['/back-office/secteurs']">
+                <i class="fas fa-th"></i>
+                Gestion des secteurs
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['/back-office/pos']">
+                <i class="fas fa-store"></i>
+                Gestion des Points de vente
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+     <!-- Bloc User -->
+        <div class="dashboard__sidebar-title mt-30 mb-20">
+          <h6 class="title">utilisateur</h6>
+        </div>
+        <nav class="dashboard__sidebar-menu">
+          <ul class="list-wrap">
+            <li>
+              <a [routerLink]="['profile']">
+                <i class="skillgro-avatar"></i>
+                Mon Profil
+              </a>
+            </li>
+            <li>
+              <a [routerLink]="['profile/edit-profile']">
+                <i class="skillgro-settings"></i>
+                Paramètres
+              </a>
+            </li>
+            <li>
+              <a (click)="logout()">
+                <i class="skillgro-logout"></i>
+                Logout
+              </a>
+            </li>
+          </ul>
+        </nav>
+     </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="col-lg-9">
+      <div class="dashboard__instructor-info-left" style="display: flex; align-items: center; justify-content: flex-end; padding-bottom: 2%; margin-left: 0; margin-top: 20px;">
+        <div class="thumb" style="margin-right: 12px;">
+          <img *ngIf="image" [src]="image" (error)="image='assets/img/users/default.png'" alt="Profile Image" style="width: 60px; height: 60px; border-radius: 50%; border: 2px solid #E11B24; object-fit: cover;" />
+        </div>
+        <div class="content" style="display: flex; flex-direction: column; align-items: flex-start;">
+          <!-- <span *ngIf="user" style="font-weight: 700; color: #E11B24; font-size: 1.1rem;">{{ user.firstname }} {{ user.lastname }}</span> -->
+          <span *ngIf="user" style="color: #161439; font-size: 2.2rem;">{{ ' @ ' + user.username }}</span>
+        </div>
+      </div>
+      <!-- Affichage de contenu -->
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

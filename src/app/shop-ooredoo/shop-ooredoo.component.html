@@ -1,0 +1,19 @@
+<div class="forfaits-container">
+  <h2 class="forfaits-title">Forfaits Internet Ooredoo</h2>
+  <div>
+    <div class="row">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let forfait of forfaits; trackBy: trackById">
+        <div class="forfait-card card mb-4 shadow-sm">
+          <div class="card-body text-center">
+            <img src="assets/img/logo/OoredooLogo.svg" alt="Ooredoo Logo" class="forfait-img mb-2" width="70" height="70">
+            <h5 class="card-title forfait-nom">{{ forfait.nom }}</h5>
+            <p class="forfait-data"><i class="fas fa-wifi"></i> <strong>{{ forfait.data }}</strong></p>
+            <p class="forfait-description">{{ forfait.description }}</p>
+            <p class="forfait-prix">{{ forfait.prix }} TND</p>
+            <button class="btn btn-danger btn-buy" disabled>Acheter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

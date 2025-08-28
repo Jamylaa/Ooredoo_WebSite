@@ -1,0 +1,149 @@
+ <div class="dashboard__content-wrap">
+    <h4 class="title">Gestion des zones</h4>
+    <div class="mb-3 d-flex justify-content-between">
+      <input
+        class="form-control w-50"
+        placeholder="Rechercher une zone..."
+        [(ngModel)]="searchTerm"
+      />
+      <button class="btn btn-primary" (click)="openAddModal()">
+        Ajouter une zone
+      </button>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Région</th>
+          <th>Chef de Zone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let zone of filterZones()">
+          <td>{{ zone.name }}</td>
+          <td>{{ zone.region?.name }}</td>
+          <td>
+            <span *ngIf="zone.chefZone">{{ zone.chefZone.username }}</span>
+            <span *ngIf="!zone.chefZone" class="text-muted">Non assigné</span>
+          </td>
+          <td>
+            <button
+              class="btn btn-sm btn-outline-primary me-2"
+              (click)="openEditModal(zone)"
+            >
+              Modifier
+            </button>
+            <button
+              class="btn btn-sm btn-outline-success me-2"
+              (click)="openAssignModal(zone)"
+            >
+              {{ zone.chefZone ? "Changer Chef" : "Assigner Chef" }}
+            </button>
+            <button
+              *ngIf="zone.chefZone"
+              class="btn btn-sm btn-outline-warning me-2"
+              (click)="removeChefZone(zone.idZone!)"
+            >
+              Retirer Chef
+            </button>
+            <button
+              class="btn btn-sm btn-outline-danger"
+              (click)="deleteZone(zone)"
+            >
+              Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Modale d'ajout/édition -->
+    <div
+      class="modal fade show"
+      tabindex="-1"
+      [ngStyle]="{ display: showModal ? 'block' : 'none' }"
+      *ngIf="showModal"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              {{ editMode ? "Modifier" : "Ajouter" }} une zone
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              (click)="closeModal()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="zoneName">Nom de la zone</label>
+              <input type="text" class="form-control" id="zoneName" [(ngModel)]="newZoneName" name="newZoneName" required>
+            </div>
+            <div class="form-group">
+              <label for="region">Région</label>
+              <select class="form-select" id="region" [(ngModel)]="selectedRegionId" name="selectedRegionId" required>
+                <option *ngFor="let region of regions" [value]="region.idRegion">{{ region.name }}</option>
+            </select>
+            </div>
+            <div class="form-group" *ngIf="!editMode">
+              <label for="chefZone">Chef de Zone</label>
+              <select class="form-select" id="chefZone" [(ngModel)]="newZoneChefId" name="newZoneChefId">
+                <option [ngValue]="null">Aucun</option>
+                <option *ngFor="let user of chefZones" [value]="user.idUser">{{ user.username }}</option>
+            </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+            <button class="btn btn-primary" (click)="saveZone()">{{ editMode ? 'Enregistrer' : 'Ajouter' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modale d'assignation de chef -->
+    <div
+      class="modal fade show"
+      tabindex="-1"
+      [ngStyle]="{ display: showAssignModal ? 'block' : 'none' }"
+      *ngIf="showAssignModal"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">
+              Assigner un chef à la zone {{ selectedZone?.name }}
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              (click)="closeAssignModal()"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <select class="form-select" [(ngModel)]="selectedChefId">
+              <option [ngValue]="null" disabled>Sélectionner un chef</option>
+              <option *ngFor="let user of chefZones" [ngValue]="user.idUser">
+                {{ user.username }}
+              </option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" (click)="closeAssignModal()">
+              Annuler
+            </button>
+            <button
+              class="btn btn-primary"
+              (click)="assignChefZone()"
+              [disabled]="!selectedChefId"
+            >
+              Assigner
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

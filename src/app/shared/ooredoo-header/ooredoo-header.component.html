@@ -1,0 +1,24 @@
+<header class="ooredoo-header">
+  <div class="header-left">
+    <img src="assets/img/logo/OoredooLogo.svg" class="logo" alt="Ooredoo Logo">
+    <nav class="main-nav">
+      <button class="ooredoo-btn" (click)="goShop()" aria-label="Voir les forfaits">
+        <i class="fas fa-shopping-bag" style="margin-right:8px"></i> Forfaits
+      </button>
+      <button class="ooredoo-btn" (click)="goContact()" aria-label="Contacter Ooredoo">
+        <i class="fas fa-envelope" style="margin-right:8px"></i> Contact
+      </button>
+    </nav>
+  </div>
+  <div class="header-center">
+    <form class="search-bar" (submit)="$event.preventDefault()">
+      <input type="text" placeholder="Rechercher...">
+      <button type="submit"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+  <div class="header-right">
+    <button class="ooredoo-btn" (click)="goLogin()" aria-label="Se connecter">
+      <i class="fas fa-sign-in-alt" style="margin-right:8px"></i> Login
+    </button>
+  </div>
+</header>

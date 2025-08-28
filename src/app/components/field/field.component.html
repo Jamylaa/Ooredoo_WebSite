@@ -1,0 +1,13 @@
+<h2>Gestion des Champs</h2>
+<form (submit)="addField()">
+  <input [(ngModel)]="newField.name" name="name" placeholder="Nom" required>
+  <input [(ngModel)]="newField.type" name="type" placeholder="Type" required>
+  <button type="submit">Ajouter</button>
+</form>
+
+<ul>
+  <li *ngFor="let field of fields">
+    {{ field.name }} ({{ field.type }})
+    <button (click)="deleteField(field.idField!)">🗑</button>
+  </li>
+</ul>

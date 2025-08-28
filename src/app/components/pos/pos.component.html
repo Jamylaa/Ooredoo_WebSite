@@ -1,0 +1,152 @@
+ <div class="dashboard__content-wrap">
+  <h4 class="title">Gestion des points de vente (POS)</h4>
+    <div class="mb-3 d-flex justify-content-between">
+    <input
+      class="form-control w-50"
+      placeholder="Rechercher un POS..."
+      [(ngModel)]="searchTerm"
+    />
+    <button class="btn btn-primary" (click)="openAddModal()">
+      Ajouter un POS
+    </button>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+        <th>Nom</th>
+          <th>Secteur</th>
+        <th>Chef de POS</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pos of filterPos()">
+          <td>{{ pos.name }}</td>
+        <td>{{ pos.secteur?.name }}</td>
+        <td>
+          <span *ngIf="pos.chefPOS">{{ pos.chefPOS.username }}</span>
+          <span *ngIf="!pos.chefPOS" class="text-muted">Non assigné</span>
+        </td>
+          <td>
+          <button
+            class="btn btn-sm btn-outline-primary me-2"
+            (click)="openEditModal(pos)"
+          >
+            Modifier
+          </button>
+          <button
+            class="btn btn-sm btn-outline-success me-2"
+            (click)="openAssignModal(pos)"
+          >
+            {{ pos.chefPOS ? "Changer Chef" : "Assigner Chef" }}
+          </button>
+          <button
+            *ngIf="pos.chefPOS"
+            class="btn btn-sm btn-outline-warning me-2"
+            (click)="removeChefPoS(pos.idPoS!)"
+          >
+            Retirer Chef
+          </button>
+          <button
+            class="btn btn-sm btn-outline-danger"
+            (click)="deletePos(pos)"
+          >
+            Supprimer
+          </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Modale d'ajout/édition -->
+  <div
+    class="modal fade show"
+    tabindex="-1"
+    [ngStyle]="{ display: showModal ? 'block' : 'none' }"
+    *ngIf="showModal"
+  >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+          <h5 class="modal-title">
+            {{ editMode ? "Modifier" : "Ajouter" }} un POS
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="closeModal()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="posName">Nom du POS</label>
+            <input type="text" class="form-control" id="posName" [(ngModel)]="newPosName" name="newPosName" required>
+          </div>
+          <div class="form-group">
+            <label for="secteur">Secteur</label>
+            <select class="form-select" id="secteur" [(ngModel)]="selectedSecteurId" name="selectedSecteurId" required>
+              <option [ngValue]="null" disabled>Sélectionner un secteur</option>
+              <option *ngFor="let secteur of secteurs" [value]="secteur.idSecteur">{{ secteur.name }}</option>
+            </select>
+          </div>
+          <div class="form-group" *ngIf="!editMode">
+            <label for="chefPos">Chef de POS</label>
+            <select class="form-select" id="chefPos" [(ngModel)]="newPosChefId" name="newPosChefId">
+              <option [ngValue]="null">Aucun</option>
+              <option *ngFor="let user of chefPOS" [value]="user.idUser">{{ user.username }}</option>
+            </select>
+          </div>
+          </div>
+          <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+          <button class="btn btn-primary" (click)="savePos()">
+            {{ editMode ? "Enregistrer" : "Ajouter" }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale d'assignation de chef -->
+  <div
+    class="modal fade show"
+    tabindex="-1"
+    [ngStyle]="{ display: showAssignModal ? 'block' : 'none' }"
+    *ngIf="showAssignModal"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            Assigner un chef au POS {{ selectedPos?.name }}
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            (click)="closeAssignModal()"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <select class="form-select" [(ngModel)]="selectedChefId">
+            <option [ngValue]="null" disabled>Sélectionner un chef</option>
+            <option *ngFor="let user of chefPOS" [ngValue]="user.idUser">
+              {{ user.username }}
+            </option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" (click)="closeAssignModal()">
+            Annuler
+          </button>
+          <button
+            class="btn btn-primary"
+            (click)="assignChefPoS()"
+            [disabled]="!selectedChefId"
+          >
+            Assigner
+          </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

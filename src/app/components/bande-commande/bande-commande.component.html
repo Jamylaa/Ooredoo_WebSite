@@ -1,0 +1,58 @@
+<h3>Créer une nouvelle bande de commande</h3>
+<br> 
+  <form (ngSubmit)="createBande()">
+  <div>
+    <label for="libelle">Libellé :</label>
+    <input id="libelle" [(ngModel)]="newBande.libelle" name="libelle" required>
+  </div>
+  <div>
+    <label for="typeProduit">Type Produit :</label>
+    <input id="typeProduit" [(ngModel)]="newBande.typeProduit" name="typeProduit" required>
+  </div>
+  <div>
+    <label for="quantite">Quantité :</label>
+    <input id="quantite" [(ngModel)]="newBande.quantite" type="number" name="quantite" required>
+  </div>
+  <div>
+    <label for="prixUnitaire">Prix unitaire :</label>
+    <input id="prixUnitaire" [(ngModel)]="newBande.prixUnitaire" type="number" name="prixUnitaire" required>
+  </div>
+  <!-- Bloc email ajouté ici -->
+  <div>
+    <label for="email">Adresse e-mail de réception :</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      [(ngModel)]="newBande.email"
+      required
+      email
+      placeholder="Adresse e-mail de réception"
+      style="margin-bottom: 10px;"
+    />
+    <div *ngIf="newBande.email && !validateEmail(newBande.email)" style="color:red;">
+      Adresse e-mail invalide.
+    </div>
+  </div>
+  <button type="submit">Créer</button>
+</form>
+<div *ngIf="msg" style="margin: 10px 0; color: green;">{{ msg }}</div>
+
+<br>
+<br>
+
+<h2>Liste des Bandes de Commande</h2>
+<ul>
+  <li *ngFor="let b of bandes">
+    <div [id]="'bande-pdf-' + b.libelle" style="display:inline-block; margin-right:10px;">
+      <strong>Libellé :</strong> {{ b.libelle }} &nbsp; | &nbsp;
+      <strong>Type Produit :</strong> {{ b.typeProduit }} &nbsp; | &nbsp;
+      <strong>Quantité :</strong> {{ b.quantite }} &nbsp; | &nbsp;
+      <strong>Prix unitaire :</strong> {{ b.prixUnitaire }} DT
+    </div>
+    <button (click)="exportToPDF(b)" style="background:#E11B24; color:white; border:none; border-radius:5px; padding:4px 10px; margin-right:5px; cursor:pointer;">
+      Exporter en PDF
+    </button>
+    <button (click)="deleteBande(b.idBC)">Supprimer</button>
+  </li>
+</ul>

@@ -1,0 +1,40 @@
+<div class="dashboard__content-wrap">
+    <div class="dashboard__content-title">
+      <h4 class="title"> My Profile  </h4>
+    </div>
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="profile__content-wrap" *ngIf="user">
+          <ul class="list-wrap">
+            <img [src]="profileImageUrl" alt="Profile Image" class="img-fluid" style="max-width: 200px;" *ngIf="profileImageUrl"><br><br>
+            <br> <br>
+             <li><span>ID User</span> {{ user.idUser }}</li>
+            <li><span>Username</span> {{ user.username }}</li>
+            <li><span>First Name</span> {{ user.firstname }}</li>
+            <li><span>Last Name</span> {{ user.lastname }}</li>
+            <li><span>Email</span> {{ user.email }}</li>
+            <li><span>CIN</span> {{ user.cin }}</li>
+            <li><span>Address</span> {{ user.address }}</li>
+            <!-- <li><span>Enabled</span> {{ user.enabled ? 'Yes' : 'No' }}</li> -->
+            <!-- <li><span>Account Locked</span> {{ user.accountLocked ? 'Yes' : 'No' }}</li> -->
+            <li><span>Roles</span>
+              <ng-container *ngIf="user.role">
+                {{ user.role.name }}
+              </ng-container>
+              <ng-container *ngIf="!user.role">
+                No role assigned
+              </ng-container>
+            </li>
+            <button class="btn btn-danger" (click)="logout()">Logout</button>
+            <button class="btn btn-danger" (click)="goSettings()" aria-label="Paramétres">Paramétres</button>
+            </ul>
+        </div>
+        <div *ngIf="!user">
+          <p>Profil non disponible.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!user">
+  <p class="text-danger">Impossible de charger le profil utilisateur.</p>
+</div>

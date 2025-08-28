@@ -1,0 +1,17 @@
+<h2>Liste des formulaires</h2>
+<table border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titre</th>
+      <th>Champs liés</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let f of formulaires">
+      <td>{{ f.idFormulaire }}</td>
+      <td>{{ f.name }}</td>
+      <td>{{ f.fields.join(', ') }}</td>
+    </tr>
+  </tbody>
+</table>

@@ -1,0 +1,119 @@
+.ooredoo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 16px 32px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 2px 12px rgba(225,27,36,0.07);
+  margin-bottom: 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.header-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.logo {
+  height: 48px;
+}
+.main-nav a {
+  color: #161439;
+  font-weight: 500;
+  margin-right: 18px;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-size: 1.05em;
+}
+.main-nav a.active, .main-nav a:hover {
+  color: #E11B24;
+  border-bottom: 2px solid #E11B24;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #F7F7F9;
+  border-radius: 24px;
+  padding: 4px 12px;
+  margin-right: 12px;
+}
+.search-bar input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1em;
+  padding: 6px 8px;
+}
+.search-bar button {
+  background: none;
+  border: none;
+  color: #E11B24;
+  font-size: 1.2em;
+  cursor: pointer;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-info .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #E11B24;
+  object-fit: cover;
+}
+.user-info .name {
+  font-weight: 700;
+  color: #E11B24;
+  font-size: 1.05rem;
+}
+.user-info .username {
+  color: #161439;
+  font-size: 0.95rem;
+}
+.ooredoo-header, .main-nav a {
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+.ooredoo-btn {
+  background: linear-gradient(90deg, #e60000 60%, #ff4d4d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 22px;
+  padding: 8px 28px;
+  margin-right: 12px;
+  font-size: 1.08em;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(230,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+  outline: none;
+}
+
+.ooredoo-btn:last-child {
+  margin-right: 0;
+}
+
+.ooredoo-btn:hover, .ooredoo-btn:focus {
+  background: #b80000;
+  color: #fff;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 16px rgba(230,0,0,0.13), 0 2px 8px rgba(0,0,0,0.08);
+}

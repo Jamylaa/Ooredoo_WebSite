@@ -1,0 +1,86 @@
+<div class="dashboard__content-wrap">
+    <h4 class="title">Gestion des régions</h4>
+    <div class="mb-3 d-flex justify-content-between">
+      <input class="form-control w-50" placeholder="Rechercher une région..." [(ngModel)]="searchTerm">
+      <button class="btn btn-primary" (click)="openAddModal()">Ajouter une région</button>
+    </div>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Nom de région/th>
+          <th>Chef de Région</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let region of filterRegions()">
+          <td>{{ region.name }}</td>
+          <td>
+            <span *ngIf="region.chefRegion">{{ region.chefRegion.username }}</span>
+            <span *ngIf="!region.chefRegion" class="text-muted">Non assigné</span>
+          </td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-2" (click)="openEditModal(region)">Modifier</button>
+            <button class="btn btn-sm btn-outline-success me-2" (click)="openAssignModal(region)">
+              {{ region.chefRegion ? 'Changer Chef' : 'Assigner Chef' }}
+            </button>
+            <button *ngIf="region.chefRegion" class="btn btn-sm btn-outline-warning me-2" (click)="removeChefFromRegion(region.idRegion!)">
+              Retirer Chef
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="deleteRegion(region)">Supprimer</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <!-- Modale d'ajout/édition -->
+    <div class="modal fade show" tabindex="-1" [ngStyle]="{display: showModal ? 'block' : 'none'}" *ngIf="showModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">{{ editMode ? 'Modifier' : 'Ajouter' }} une région</h5>
+            <button type="button" class="btn-close" (click)="closeModal()"></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="regionName">Nom de la région</label>
+              <input type="text" class="form-control" id="regionName" [(ngModel)]="newRegionName" name="newRegionName" required>
+            </div>
+            <div class="form-group" *ngIf="!editMode">
+              <label for="chefRegion">Chef de Région</label>
+              <select class="form-select" id="chefRegion" [(ngModel)]="newRegionChefId" name="newRegionChefId">
+                <option [ngValue]="null">Aucun</option>
+                <option *ngFor="let user of chefRegions" [value]="user.idUser">{{ user.username }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Annuler</button>
+            <button class="btn btn-primary" (click)="saveRegion()">{{ editMode ? 'Enregistrer' : 'Ajouter' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Modale d'assignation de chef -->
+    <div class="modal fade show" tabindex="-1" [ngStyle]="{display: showAssignModal ? 'block' : 'none'}" *ngIf="showAssignModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Assigner un chef à la région {{ selectedRegion?.name }}</h5>
+            <button type="button" class="btn-close" (click)="closeAssignModal()"></button>
+          </div>
+          <div class="modal-body">
+            <select class="form-select" [(ngModel)]="selectedChefId">
+              <option [ngValue]="null" disabled>Sélectionner un chef</option>
+              <option *ngFor="let user of chefRegions" [ngValue]="user.idUser">{{ user.username }}</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" (click)="closeAssignModal()">Annuler</button>
+            <button class="btn btn-primary" (click)="assignChefToRegion()" [disabled]="!selectedChefId">Assigner</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

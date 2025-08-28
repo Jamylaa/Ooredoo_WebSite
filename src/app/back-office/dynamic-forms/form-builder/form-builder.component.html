@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h2>Créateur de Formulaire Dynamique</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    
+    <!-- Nom du formulaire -->
+    <div class="form-group mb-3">
+      <label for="formName">Nom du Formulaire</label>
+      <input type="text" id="formName" class="form-control" formControlName="name" placeholder="Ex: Formulaire de demande IT">
+      <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="text-danger">
+        Le nom du formulaire est requis.
+      </div>
+    </div>
+
+    <!-- Liste des champs disponibles -->
+    <div class="form-group mb-3">
+      <label>Sélectionnez les champs pour ce formulaire :</label>
+      <div class="fields-container">
+        <div *ngFor="let field of availableFields" class="form-check">
+          <input 
+            class="form-check-input" 
+            type="checkbox" 
+            [value]="field | json" 
+            (change)="onCheckboxChange($event)">
+          <label class="form-check-label">
+            {{ field.label }} ({{ field.type }})
+          </label>
+        </div>
+      </div>
+      <div *ngIf="form.get('fields')?.invalid && form.get('fields')?.touched" class="text-danger">
+        Veuillez sélectionner au moins un champ.
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Créer le Formulaire</button>
+  </form>
+</div>

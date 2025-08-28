@@ -1,0 +1,168 @@
+<main class="main-area fix">
+  <section class="singUp-area section-py-120">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-xl-6 col-lg-8">
+          <div class="singUp-wrap">
+            <h2 class="title">Create Your Account</h2>
+
+            <div *ngIf="msg" class="alert alert-danger alert-dismissible fade show" role="alert">
+              {{ msg }}
+              <button type="button" class="btn-close" (click)="msg = ''" aria-label="Close"></button>
+            </div>
+
+            <form #registerForm="ngForm" (ngSubmit)="onSubmit()" class="account__form" novalidate>
+              <!-- Sélection du rôle -->
+              <div class="form-group mb-3">
+                <label for="role">Rôle</label>
+                <select
+                  class="form-control"
+                  id="role"
+                  name="role"
+                  required
+                  [(ngModel)]="selectedRoleId"
+                  (change)="onRoleChange()"
+                  #roleCtrl="ngModel">
+                  <option [ngValue]="null" disabled>-- Choisissez un rôle --</option>
+                  <option *ngFor="let role of allRoles" [ngValue]="role.idRole">
+                    {{ role.name }}
+                  </option>
+                </select>
+              </div>
+
+              <!-- Composants dynamiques de hiérarchie (Région, Zone, Secteur, POS) -->
+              <ng-container *ngIf="['CHEF_REGION','CHEF_ZONE','CHEF_SECTEUR','CHEF_POS'].includes(selectedRoleName)">
+                <!-- Région -->
+                <div class="form-group mb-3">
+                  <label for="region">Région</label>
+                  <select [(ngModel)]="selectedRegion" name="region" id="region" class="form-control" required>
+                    <option *ngFor="let region of availableRegions" [ngValue]="region.idRegion">{{ region.name }}</option>
+                  </select>
+                  <div class="input-group mt-2">
+                    <input type="text" class="form-control" placeholder="Ajouter une région" [(ngModel)]="newRegionName" name="newRegionName">
+                    <button type="button" class="btn btn-success" (click)="addRegion()" [disabled]="!newRegionName">Ajouter</button>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="['CHEF_ZONE','CHEF_SECTEUR','CHEF_POS'].includes(selectedRoleName)">
+                <!-- Zone -->
+                <div class="form-group mb-3">
+                  <label for="zone">Zone</label>
+                  <select [(ngModel)]="selectedZone" name="zone" id="zone" class="form-control" [disabled]="!selectedRegion" required>
+                    <option *ngFor="let zone of availableZones" [ngValue]="zone.idZone">{{ zone.name }}</option>
+                  </select>
+                  <div class="input-group mt-2">
+                    <input type="text" class="form-control" placeholder="Ajouter une zone" [(ngModel)]="newZoneName" name="newZoneName">
+                    <button type="button" class="btn btn-success" (click)="addZone()" [disabled]="!newZoneName || !selectedRegion">Ajouter</button>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="['CHEF_SECTEUR','CHEF_POS'].includes(selectedRoleName)">
+                <!-- Secteur -->
+                <div class="form-group mb-3">
+                  <label for="secteur">Secteur</label>
+                  <select [(ngModel)]="selectedSecteur" name="secteur" id="secteur" class="form-control" [disabled]="!selectedZone" required>
+                    <option *ngFor="let secteur of availableSecteurs" [ngValue]="secteur.idSecteur">{{ secteur.name }}</option>
+                  </select>
+                  <div class="input-group mt-2">
+                    <input type="text" class="form-control" placeholder="Ajouter un secteur" [(ngModel)]="newSecteurName" name="newSecteurName">
+                    <button type="button" class="btn btn-success" (click)="addSecteur()" [disabled]="!newSecteurName || !selectedZone">Ajouter</button>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-container *ngIf="selectedRoleName === 'CHEF_POS'">
+                <!-- POS -->
+                <div class="form-group mb-3">
+                  <label for="pos">Point de Vente (PoS)</label>
+                  <select [(ngModel)]="selectedPoS" name="pos" id="pos" class="form-control" [disabled]="!selectedSecteur" required>
+                    <option *ngFor="let pos of availablePoS" [ngValue]="pos.idPoS">{{ pos.name }}</option>
+                  </select>
+                  <div class="input-group mt-2">
+                    <input type="text" class="form-control" placeholder="Ajouter un PoS" [(ngModel)]="newPoSName" name="newPoSName">
+                    <button type="button" class="btn btn-success" (click)="addPoS()" [disabled]="!newPoSName || !selectedSecteur">Ajouter</button>
+                  </div>
+                </div>
+              </ng-container>
+
+              <!-- Champ companyName pour PARTNER -->
+              <div *ngIf="selectedRoleName === 'PARTNER'" class="form-group mb-3">
+                <label for="companyName">Nom de l'entreprise</label>
+                <input type="text" [(ngModel)]="companyName" name="companyName" id="companyName" class="form-control" required>
+              </div>
+
+              <!-- Informations personnelles -->
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label>Nom d'utilisateur</label>
+                  <input type="text" [(ngModel)]="username" name="username" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label>Email</label>
+                  <input type="email" [(ngModel)]="email" name="email" class="form-control" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label>Mot de passe</label>
+                  <input type="password" [(ngModel)]="password" name="password" class="form-control" required>
+                </div>
+                <ng-container *ngIf="selectedRoleName !== 'ADMIN'">
+                  <div class="col-md-6 mb-3">
+                    <label>Prénom</label>
+                    <input type="text" [(ngModel)]="firstName" name="firstName" class="form-control" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label>Nom</label>
+                    <input type="text" [(ngModel)]="lastName" name="lastName" class="form-control" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label>CIN</label>
+                    <input type="text" [(ngModel)]="cin" name="cin" class="form-control" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label>Adresse</label>
+                    <input type="text" [(ngModel)]="address" name="address" class="form-control" required>
+                  </div>
+                </ng-container>
+              </div>
+
+              <!-- Upload ou caméra -->
+              <div class="form-group mt-3">
+                <label for="image">Image de profil</label>
+                <input type="file" id="image" (change)="onFileChange($event)" accept="image/*" [disabled]="isCameraOpen || capturedPhoto">
+                <button type="button" class="btn btn-secondary mt-2" (click)="startCamera()" [disabled]="image">Prendre une photo</button>
+                <video #video *ngIf="isCameraOpen" autoplay width="100%" height="auto" class="mt-2"></video>
+                <canvas #canvas style="display: none;"></canvas>
+
+                <div *ngIf="isCameraOpen" class="mt-2">
+                  <button type="button" class="btn btn-sm btn-primary" (click)="capturePhoto()">Capturer</button>
+                  <button type="button" class="btn btn-sm btn-success" (click)="confirmPhoto()" [disabled]="!capturedPhoto">Confirmer</button>
+                  <button type="button" class="btn btn-sm btn-danger" (click)="closeCamera()">Annuler</button>
+                </div>
+
+                <img [src]="capturedPhoto" *ngIf="capturedPhoto" class="img-fluid mt-2">
+                <img [src]="imagePreview" *ngIf="imagePreview && !capturedPhoto" class="img-fluid mt-2">
+
+                <div class="text-danger mt-2" *ngIf="!image && !capturedPhoto && registerForm.submitted">
+                  Veuillez ajouter ou capturer une image.
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary" (click)="resetForm(registerForm)">Réinitialiser</button>
+                <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid || (!image && !capturedPhoto)">Créer le compte</button>
+              </div>
+
+              <div class="account__switch text-center mt-3">
+                <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

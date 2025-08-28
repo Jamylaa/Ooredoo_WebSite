@@ -1,0 +1,99 @@
+<div class="hierarchy-container">
+  <!-- Regions Column -->
+  <div class="hierarchy-column">
+    <h2>Regions</h2>
+    <ul>
+      <li *ngFor="let region of regions" (click)="onSelectRegion(region)" [class.selected]="region === selectedRegion">
+        {{ region.name }} <span *ngIf="region.chefRegion">(Chef: {{ region.chefRegion.username }})</span>
+        <button (click)="editRegion(region); $event.stopPropagation()">Éditer</button>
+        <button (click)="deleteRegion(region); $event.stopPropagation()">Supprimer</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Zones Column -->
+  <div class="hierarchy-column" *ngIf="selectedRegion">
+    <h2>Zones</h2>
+    <ul>
+      <li *ngFor="let zone of zones" (click)="onSelectZone(zone)" [class.selected]="zone === selectedZone">
+        {{ zone.name }} <span *ngIf="zone.chefZone">(Chef: {{ zone.chefZone.username }})</span>
+        <button (click)="editZone(zone); $event.stopPropagation()">Éditer</button>
+        <button (click)="deleteZone(zone); $event.stopPropagation()">Supprimer</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Secteurs Column -->
+  <div class="hierarchy-column" *ngIf="selectedZone">
+    <h2>Secteurs</h2>
+    <ul>
+      <li *ngFor="let secteur of secteurs" (click)="onSelectSecteur(secteur)" [class.selected]="secteur === selectedSecteur">
+        {{ secteur.name }} <span *ngIf="secteur.chefSecteur">(Chef: {{ secteur.chefSecteur.username }})</span>
+        <button (click)="editSecteur(secteur); $event.stopPropagation()">Éditer</button>
+        <button (click)="deleteSecteur(secteur); $event.stopPropagation()">Supprimer</button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- POS Column -->
+  <div class="hierarchy-column" *ngIf="selectedSecteur">
+    <h2>POS</h2>
+    <ul>
+      <li *ngFor="let pos of posList">
+        {{ pos.name }} <span *ngIf="pos.chefPOS">(Chef: {{ pos.chefPOS.username }})</span>
+        <button (click)="editPos(pos); $event.stopPropagation()">Éditer</button>
+        <button (click)="deletePoS(pos); $event.stopPropagation()">Supprimer</button>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- Formulaire d'ajout/édition de région -->
+<div class="hierarchy-form">
+  <h3>Ajouter/Éditer une région</h3>
+  <input type="text" placeholder="Nom de la région" [(ngModel)]="newRegionName">
+  <input type="email" placeholder="Adresse e-mail de réception" [(ngModel)]="email" name="email" required email>
+  <div *ngIf="email && !validateEmail(email)" style="color:red;">Adresse e-mail invalide.</div>
+  <select [(ngModel)]="selectedChefRegionId">
+    <option [ngValue]="null">Sélectionner un chef de région</option>
+    <option *ngFor="let chef of chefRegions" [ngValue]="chef.idUser">{{ chef.username }}</option>
+  </select>
+  <button (click)="addOrUpdateRegion()">Valider</button>
+</div>
+
+<!-- Formulaire d'ajout/édition de zone -->
+<div class="hierarchy-form" *ngIf="selectedRegion">
+  <h3>Ajouter/Éditer une zone</h3>
+  <input type="text" placeholder="Nom de la zone" [(ngModel)]="newZoneName">
+  <select [(ngModel)]="selectedChefZoneId">
+    <option [ngValue]="null">Sélectionner un chef de zone</option>
+    <option *ngFor="let chef of chefZones" [ngValue]="chef.idUser">{{ chef.username }}</option>
+  </select>
+  <button (click)="addOrUpdateZone()">Valider</button>
+</div>
+
+<!-- Formulaire d'ajout/édition de secteur -->
+<div class="hierarchy-form" *ngIf="selectedZone">
+  <h3>Ajouter/Éditer un secteur</h3>
+  <input type="text" placeholder="Nom du secteur" [(ngModel)]="newSecteurName">
+  <select [(ngModel)]="selectedChefSecteurId">
+    <option [ngValue]="null">Sélectionner un chef de secteur</option>
+    <option *ngFor="let chef of chefSecteurs" [ngValue]="chef.idUser">{{ chef.username }}</option>
+  </select>
+  <button (click)="addOrUpdateSecteur()">Valider</button>
+</div>
+
+<!-- Formulaire d'ajout/édition de PoS -->
+<div class="hierarchy-form" *ngIf="selectedSecteur">
+  <h3>Ajouter/Éditer un PoS</h3>
+  <input type="text" placeholder="Nom du PoS" [(ngModel)]="newPosName">
+  <select [(ngModel)]="selectedChefPOSId">
+    <option [ngValue]="null">Sélectionner un chef de PoS</option>
+    <option *ngFor="let chef of chefPOSs" [ngValue]="chef.idUser">{{ chef.username }}</option>
+  </select>
+  <button (click)="addOrUpdatePos()">Valider</button>
+</div>
+
+<!-- Messages de succès/erreur -->
+<div *ngIf="successMessage" class="success-message">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>

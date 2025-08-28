@@ -1,0 +1,12 @@
+.contact-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.contact-container h2 {
+  color: #e60000;
+  margin-bottom: 16px;
+} 
